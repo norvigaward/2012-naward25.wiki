@@ -1,1 +1,1 @@
-Welcome to the naward25 wiki!
+see [here](https://github.com/norvigaward/naward25/wiki/Babel-2012---Web-Language-Connections)
