@@ -15,28 +15,27 @@ However, Web pages differ greatly on the number of links they set, on their inte
 To collect our data, we have run an Apache Pig [4] script on the Common Crawl data. Pig is a high-level data analysis language with a declarative syntax that is compiled into a series of Map/Reduce jobs. In addition, it allows the easy integration of user-defined functions (UDFs) into its execution. For our analysis, we have created four UDFs:
 
 ## LangGuesser
-In order to be able to determine the language a Web page is written in, we have integrated a high-precision language detection library [5] into Pig. Since this library operates on plain text rather than HTML pages, we first strip the pages of their markup and then feed it into the library. While the library is able to determine probabilities for multiple languages, we select the most likely on and return it to Pig.
+In order to be able to determine the language a Web page is written in, we have integrated a high-precision language detection library [5] into Pig. This library builds language profiles using Wikipedia abstracts and a Bayesian filter, and is reported to reach a detection precision of over 99%. Since this library operates on plain text rather than HTML pages, we first strip the pages of their markup and then feed it into the library. While the library is able to determine probabilities for multiple languages, we select the most likely on and return it to Pig.
 
 ## LinkFinder
 To find the URLs a specific Web page is linking to, we have also extended Pig with a way to extract a list of URLs a HTML page is linking to from its content. For this, a regular expression is evaluated on the page content.
 
 ## Domain / PayLevelDomain
-As mentioned, counting inter-language links by the number of domains they occur on has a higher chance of reducing biases introduced by the crawling strategy and the properties of pages under a single domain. Therefore, the "Domain" UDF extracts the domain name from an URL for comparison and grouping purposes. Furthermore, to exclude links within a domain, the PayLevelDomain UDF calculates the second-level-domain for an URL, e.g. www.google.com and translate.google.com have the same pay-level domain, google.com. 
+As mentioned, counting inter-language links by the number of domains they occur on has a higher chance of reducing biases introduced by the crawling strategy and the properties of pages under a single domain. Therefore, the "Domain" UDF extracts the domain name from an URL for comparison and grouping purposes. Furthermore, to exclude links within a domain, the PayLevelDomain UDF calculates the second-level-domain for an URL, e.g. www.google.com and translate.google.com have the same pay-level domain, google.com. Since detecting the pay-level domain is non-trivial, a third-party library is used here as well [6].
 
 ## Pig Script
 Using the custom UDFs as well as Pig's built in capabilities, we have all the components to run our analysis of intra-language links between Web pages. The analysis progresses as follows:
-1. For all HTML pages in the Common Crawl dataset, the text language, the list of links and the domain name are extracted.
+
+1. For all HTML pages and the corresponding URL in the Common Crawl dataset, the text language, the list of links and the domain name are extracted.
 2. For each domain, the most prevalent language is calculated by counting the number of urls per language from this domain. Then, we determine a main language for the domain and store a domain - language mapping. 
 3. Local links are filtered out.
-4. The list of URLs are joined together with the domain - language mapping such that a table with the columns (url,urlDomain,urlLanguage,link,linkDomain,linkLanguage) is created. This raw result list is available for further research at http://homepages.cwi.nl/~hannes/full.tsv.gz .
+4. The list of URLs are joined together with the domain - language mapping such that a table with the columns (url,urlDomain,urlLanguage,link,linkDomain,linkLanguage) is created. This raw result list (51GB) is available for further research on request.
 5. The raw result list is aggregated by both the number of URLs and by the number of domains that contain a specific inter-language link. The result is a table with the columns (language1,language2,count). 
 
+The full Pig script used is available in the project github repository at https://github.com/norvigaward/naward25 together with the source code of the described UDFs.
+
 ## Visualization
-
-
-[Babel2012 Pig Script](https://github.com/norvigaward/naward25/blob/master/Babel2012/pig/analysis3.pig)
-
-
+The results from our analysis can be seen as a directed and weighted graph. To visualize the relationship between languages, we have chosen a so-called chord diagram, where the languages are aligned in a circle, and the relationships as well as their weight are represented using lines of different widths between them. Two of these circular visualizations are produced, once for outgoing and once for incoming links. The graphic visualization of our results using this method can be seen in the following section.
 
 # Results
 
@@ -51,9 +50,8 @@ Using the custom UDFs as well as Pig's built in capabilities, we have all the co
 3. Alexa Top 500 Global Sites http://www.alexa.com/topsites
 4. Apache Pig http://pig.apache.org/
 5. Language Detection Library for Java, http://code.google.com/p/language-detection/
+6. Guava: Google Core Libraries for Java 1.6+, http://code.google.com/p/guava-libraries/
 
 
-2. Guava: Google Core Libraries for Java 1.6+, http://code.google.com/p/guava-libraries/
-3. Web Data Commons, http://www.webdatacommons.org
 4. Common Crawl 2012 Dataset TLD distribution http://commoncrawl.org/2012-crawl-data-now-available/#comment-591377795
 5. Top Ten Languages Used in the Web http://www.internetworldstats.com/stats7.htm
