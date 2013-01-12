@@ -10,7 +10,7 @@ The presence of such an intra-language link on the Web can indicate that the aut
 # Methodology
 The Common Crawl dataset contains a considerable part of the public Web. Starting from the most popular pages according to Alexa [3], a crawler program collects web pages by following links to other pages. The decision whether a page is included in the crawl is taken using the well-known PageRank algorithm. For the Norvig Award, around one billion Web pages were made available for analysis. This dataset can be used to determine the frequency and type of intra-language links, since the sheer size and popularity selection of the dataset makes it likely that the page being linked to is also included in the crawl.
 
-However, Web pages differ greatly on the number of links they set, on their internal structure and so on. Therefore, using URLs linking to each other to determine the inter-language link counts would be difficult. Instead, one can count these links according to so-called Pay-Level-Domains (PLDs) linking to each other on any of their URLs. This will result in a more balanced view independent of inner structure and crawler preferences.
+However, Web pages differ greatly on the number of links they set, on their internal structure and so on. Therefore, using URLs linking to each other to determine the inter-language link counts would be difficult. Instead, one can count these links according to so-called Pay-Level-Domains (PLDs) linking to each other on any of their URLs. This will result in a more balanced view independent of inner structure and crawler preferences. Furthermore, links within a single domain are less interesting, since they are unlikely to link to pages in other languages.
 
 To collect our data, we have run an Apache Pig [4] script on the Common Crawl data. Pig is a high-level data analysis language with a declarative syntax that is compiled into a series of Map/Reduce jobs. In addition, it allows the easy integration of user-defined functions (UDFs) into its execution. For our analysis, we have created four UDFs:
 
@@ -18,9 +18,20 @@ To collect our data, we have run an Apache Pig [4] script on the Common Crawl da
 In order to be able to determine the language a Web page is written in, we have integrated a high-precision language detection library [5] into Pig. Since this library operates on plain text rather than HTML pages, we first strip the pages of their markup and then feed it into the library. While the library is able to determine probabilities for multiple languages, we select the most likely on and return it to Pig.
 
 ## LinkFinder
-To find the URLs a specific Web page is linking to, we have also extended Pig with a way to extract a list of URLs a HTML page is linking to from its content. For this, a regular expression is used.
+To find the URLs a specific Web page is linking to, we have also extended Pig with a way to extract a list of URLs a HTML page is linking to from its content. For this, a regular expression is evaluated on the page content.
 
 ## Domain / PayLevelDomain
+As mentioned, counting inter-language links by the number of domains they occur on has a higher chance of reducing biases introduced by the crawling strategy and the properties of pages under a single domain. Therefore, the "Domain" UDF extracts the domain name from an URL for comparison and grouping purposes. Furthermore, to exclude links within a domain, the PayLevelDomain UDF calculates the second-level-domain for an URL, e.g. www.google.com and translate.google.com have the same pay-level domain, google.com. 
+
+## Pig Script
+Using the custom UDFs as well as Pig's built in capabilities, we have all the components to run our analysis of intra-language links between Web pages. The analysis progresses as follows:
+1. For all HTML pages in the Common Crawl dataset, the text language, the list of links and the domain name are extracted.
+2. For each domain, the most prevalent language is calculated by counting the number of urls per language from this domain. Then, we determine a main language for the domain and store a domain - language mapping. 
+3. Local links are filtered out.
+4. The list of URLs are joined together with the domain - language mapping such that a table with the columns (url,urlDomain,urlLanguage,link,linkDomain,linkLanguage) is created. This raw result list is available for further research at http://homepages.cwi.nl/~hannes/full.tsv.gz .
+5. The raw result list is aggregated by both the number of URLs and by the number of domains that contain a specific inter-language link. The result is a table with the columns (language1,language2,count). 
+
+## Visualization
 
 
 [Babel2012 Pig Script](https://github.com/norvigaward/naward25/blob/master/Babel2012/pig/analysis3.pig)
