@@ -52,6 +52,7 @@ The results from our analysis can be seen as a directed and weighted graph. To v
 5. Language Detection Library for Java, http://code.google.com/p/language-detection/
 6. Guava: Google Core Libraries for Java 1.6+, http://code.google.com/p/guava-libraries/
 
-
+moar
+3. https://code.google.com/p/language-detection/wiki/LanguageList
 4. Common Crawl 2012 Dataset TLD distribution http://commoncrawl.org/2012-crawl-data-now-available/#comment-591377795
 5. Top Ten Languages Used in the Web http://www.internetworldstats.com/stats7.htm
