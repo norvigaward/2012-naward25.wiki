@@ -12,7 +12,18 @@ The Common Crawl dataset contains a considerable part of the public Web. Startin
 
 However, Web pages differ greatly on the number of links they set, on their internal structure and so on. Therefore, using URLs linking to each other to determine the inter-language link counts would be difficult. Instead, one can count these links according to so-called Pay-Level-Domains (PLDs) linking to each other on any of their URLs. This will result in a more balanced view independent of inner structure and crawler preferences.
 
+To collect our data, we have run an Apache Pig [4] script on the Common Crawl data. Pig is a high-level data analysis language with a declarative syntax that is compiled into a series of Map/Reduce jobs. In addition, it allows the easy integration of user-defined functions (UDFs) into its execution. For our analysis, we have created four UDFs:
 
+## LangGuesser
+In order to be able to determine the language a Web page is written in, we have integrated a high-precision language detection library [5] into Pig. Since this library operates on plain text rather than HTML pages, we first strip the pages of their markup and then feed it into the library. While the library is able to determine probabilities for multiple languages, we select the most likely on and return it to Pig.
+
+## LinkFinder
+To find the URLs a specific Web page is linking to, we have also extended Pig with a way to extract a list of URLs a HTML page is linking to from its content. For this, a regular expression is used.
+
+## Domain / PayLevelDomain
+
+
+[Babel2012 Pig Script](https://github.com/norvigaward/naward25/blob/master/Babel2012/pig/analysis3.pig)
 
 
 
@@ -27,8 +38,10 @@ However, Web pages differ greatly on the number of links they set, on their inte
 1. Usage of content languages for websites http://w3techs.com/technologies/overview/content_language/all
 2. Bilingual: Life and Reality (Harvard University Press, 2010)
 3. Alexa Top 500 Global Sites http://www.alexa.com/topsites
+4. Apache Pig http://pig.apache.org/
+5. Language Detection Library for Java, http://code.google.com/p/language-detection/
 
-1. Language Detection Library for Java, http://code.google.com/p/language-detection/
+
 2. Guava: Google Core Libraries for Java 1.6+, http://code.google.com/p/guava-libraries/
 3. Web Data Commons, http://www.webdatacommons.org
 4. Common Crawl 2012 Dataset TLD distribution http://commoncrawl.org/2012-crawl-data-now-available/#comment-591377795
