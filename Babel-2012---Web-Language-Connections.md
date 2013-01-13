@@ -1,6 +1,6 @@
 # This will somehow get eaten by the renderer
 
-by Hannes Mühleisen, Database Architectures, CWI <<hannes@cwi.nl>>
+by [Hannes Mühleisen](http://hannes.muehleisen.org), Database Architectures, CWI <<hannes@cwi.nl>>
 
 # Idea
 According to Genesis, people once spoke a single language, so everyone could understand each other. If ever the case, this has since changed profoundly. Today, our civilization makes use of a large number of languages, both in spoken as well as in written form. This diversity is of course also reflected on the Web, where a multitude of languages is used to express information on Web pages. The top ten languages used on Web pages today are English, German, Russian, Japanese and Spanish, with a huge bias towards English, which is used on over 50% of websites [1]. 
