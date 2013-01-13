@@ -80,7 +80,7 @@ The results from our analysis can be seen as a directed and weighted graph. To v
 # Discussion
 Now that we have our results visualized, we can discuss them. At first glance, we can see many languages that are well-connected from their share on the circle. These are (in decreasing order) Dutch, Portugese, Vietnamese, Danish, Russian, French, Japanese and German. However, if we consider their relationships between incoming and outgoing connections, a different conclusion arises: Only Vietnamese and Japanese have an roughly equal share between incoming and outgoing connections, while Dutch, Portugese, Russian, Danish, French and German are mainly being linked to. Keeping in mind that we have removed English from the data, we can see that these languages are next in being a "lingua franca" connecting different cultures. 
 
-While, our goal was to see which languages the speakers of a particular language are likely to understand in written form. To accomplish this, we filter our data further to include only results over 5% and with more than 1000 domains supporting that result. These thresholds is admittedly arbitrary, but will give only the most relevant results without overwhelming the reader:
+While, our goal was to see which languages the speakers of a particular language are likely to understand in written form. To accomplish this, we filter our data further to include only results over 5% and with more than 1000 domains supporting that result. These thresholds are admittedly arbitrary, but will give only the most relevant results without overwhelming the reader:
 
 <table>
 <tr><th>Outgoing Language</th><th>Incoming Language</th><th>Percentage in Language</th></tr>
