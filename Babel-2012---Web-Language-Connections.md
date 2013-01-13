@@ -1,5 +1,7 @@
 # This will somehow get eaten by the renderer
 
+by Hannes Mühleisen, Database Architectures, CWI <<hannes@cwi.nl>>
+
 # Idea
 According to Genesis, people once spoke a single language, so everyone could understand each other. If ever the case, this has since changed profoundly. Today, our civilization makes use of a large number of languages, both in spoken as well as in written form. This diversity is of course also reflected on the Web, where a multitude of languages is used to express information on Web pages. The top ten languages used on Web pages today are English, German, Russian, Japanese and Spanish, with a huge bias towards English, which is used on over 50% of websites [1]. 
 
@@ -42,7 +44,8 @@ The results from our analysis can be seen as a directed and weighted graph. To v
 # Discussion
 
 
-
+# Acknowledgements
+The author would like to thank the initiators of the Norvig Award for the opportunity to run this analysis on the Common Crawl dataset free of charge. Furthermore, we thank Jeroen Schot from SARA for his support in getting our Pig job to finish on their Hadoop cluster, and Emmanuelle Beauxis-Aussalet from CWI for her hints towards the circular visualization of the inter-language links.
 
 # References
 1. Usage of content languages for websites http://w3techs.com/technologies/overview/content_language/all
