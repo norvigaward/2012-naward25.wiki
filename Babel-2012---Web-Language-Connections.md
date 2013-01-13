@@ -36,9 +36,6 @@ Using the custom UDFs as well as Pig's built in capabilities, we have all the co
 
 The full Pig script used is available in the project github repository at https://github.com/norvigaward/naward25 together with the source code of the described UDFs.
 
-## Visualization
-The results from our analysis can be seen as a directed and weighted graph. To visualize the relationship between languages, we have chosen a so-called chord diagram, where the languages are aligned in a circle, and the relationships as well as their weight are represented using lines of different widths between them. Two of these circular visualizations are produced, once for outgoing and once for incoming links. The graphic visualization of our results using this method can be seen in the following section.
-
 # Results
 The results generated using Pig were refined using the GNU R environment. As described, the Pig script will generate a table of languages and the number of domains that contain inter-language links between the two languages. For example:
 
@@ -58,7 +55,7 @@ However, these counts depend on the number of domains containing a particular la
 <tr><td colspan="3">...</td></tr>
 </table>
 
-Now, as english is by far the most widely used language on the Web, with over 50% of content written in this language [1], our analysis has shown that all of the languages link to english, with only very little return links. Furthermore, as we are only interested in inter-language links, we remove all entries from this table where the two languages are equal. Then, we filter the table to only include entries where the relative percentage is greater than 1 to reduce noise. Finally, we reshape the data into a two-dimensional matrix, where row and columns are languages and the fields are the relative percentages of inter-language links between domains. The result is the following matrix
+Now, as English is by far the most widely used language on the Web, with over 50% of content written in this language [1], our analysis has shown that all of the languages link to English, with only very little return links. Hence, English is removed. Furthermore, as we are only interested in inter-language links, we remove all entries from this table where the two languages are equivalent. Then, we filter the table to only include entries where the relative percentage is greater than 1 to reduce noise. Finally, we reshape the data into a two-dimensional matrix, where row and columns are languages and the fields are the relative percentages of inter-language links between domains. The result is the following matrix
 
 <table>
 <tr><th>Language</th><th>Czech</th><th>Danish</th><th>German</th><th>...</th><th>Vietnamese</th></tr>
@@ -73,10 +70,15 @@ This table is to be read as follows: From all domains that are published in one 
 
 Bot raw and refined results files as well as the R script are available in the project GitHub repository at https://github.com/norvigaward/naward25 in the results subfolder. The language code - name mappings for the language codes used in the raw files can be found online [7].
 
+## Visualization
+The results from our analysis can be seen as a directed and weighted graph. To visualize the relationship between languages, we have chosen a so-called chord diagram, where the languages are aligned in a circle, and the relationships as well as their weight are represented using lines of different widths between them. Two of these circular visualizations are produced, once for outgoing and once for incoming links. To produce these graphs, we have used the excellent Circos software package for visualizing data and information in a circular layout [8]. The visualization result can be seen in the following graph:
 
+![Circos Graph for Babel2012](http://hannes.muehleisen.org/naward/circos-table-tractsm.png)
 
+(A larger version is available in the results/circos-tableviewer-tractsm/results/ folder in the GitHub repo and [here](http://hannes.muehleisen.org/naward/circos-table-tractsm-large.png))
 
 # Discussion
+
 
 
 # Acknowledgements
@@ -86,11 +88,8 @@ The author would like to thank the initiators of the Norvig Award for the opport
 1. Usage of content languages for websites, http://w3techs.com/technologies/overview/content_language/all
 2. Bilingual: Life and Reality (Harvard University Press, 2010)
 3. Alexa Top 500 Global Sites http://www.alexa.com/topsites
-4. Apache Pig, http://pig.apache.org/
+4. Apache Pig, http://pig.apache.org
 5. Language Detection Library for Java, http://code.google.com/p/language-detection/
 6. Guava: Google Core Libraries for Java 1.6+, http://code.google.com/p/guava-libraries/
 7. Language code - name mappings, https://code.google.com/p/language-detection/wiki/LanguageList
-
-moar
-4. Common Crawl 2012 Dataset TLD distribution http://commoncrawl.org/2012-crawl-data-now-available/#comment-591377795
-6. http://mkweb.bcgsc.ca/tableviewer/
+8. Circos, http://circos.ca
