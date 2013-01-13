@@ -71,14 +71,39 @@ This table is to be read as follows: From all domains that are published in one 
 Bot raw and refined results files as well as the R script are available in the project GitHub repository at https://github.com/norvigaward/naward25 in the results subfolder. The language code - name mappings for the language codes used in the raw files can be found online [7].
 
 ## Visualization
-The results from our analysis can be seen as a directed and weighted graph. To visualize the relationship between languages, we have chosen a so-called chord diagram, where the languages are aligned in a circle, and the relationships as well as their weight are represented using lines of different widths between them. Two of these circular visualizations are produced, once for outgoing and once for incoming links. To produce these graphs, we have used the excellent Circos software package for visualizing data and information in a circular layout [8]. The visualization result can be seen in the following graph:
+The results from our analysis can be seen as a directed and weighted graph. To visualize the relationship between languages, we have chosen a so-called chord diagram, where the languages are aligned in a circle, and the relationships as well as their weight are represented using lines of different widths between them. Two of these circular visualizations are produced, once for outgoing and once for incoming links. To produce these graphs, we have used the excellent Circos software package for visualizing data and information in a circular layout [8]. The visualization result can be seen in the following graph, the language code mappings can be found in the references [7]. In this graph, lines of different widths connect the languages. The direction is given by leaving a gap between the line and the incoming language. For example, Ukrainian (uk) links to russian (ru) using a fairly broad line denoting 17% inter-language linking.
 
 ![Circos Graph for Babel2012](http://hannes.muehleisen.org/naward/circos-table-tractsm.png)
 
 (A larger version is available in the results/circos-tableviewer-tractsm/results/ folder in the GitHub repo and [here](http://hannes.muehleisen.org/naward/circos-table-tractsm-large.png))
 
 # Discussion
+Now that we have our results visualized, we can discuss them. At first glance, we can see many languages that are well-connected from their share on the circle. These are (in decreasing order) Dutch, Portugese, Vietnamese, Danish, Russian, French, Japanese and German. However, if we consider their relationships between incoming and outgoing connections, a different conclusion arises: Only Vietnamese and Japanese have an roughly equal share between incoming and outgoing connections, while Dutch, Portugese, Russian, Danish, French and German are mainly being linked to. Keeping in mind that we have removed English from the data, we can see that these languages are next in being a "lingua franca" connecting different cultures. 
 
+While, our goal was to see which languages the speakers of a particular language are likely to understand in written form. To accomplish this, we filter our data further to include only results over 5% and with more than 1000 domains supporting that result. These thresholds is admittedly arbitrary, but will give only the most relevant results without overwhelming the reader:
+
+<table>
+<tr><th>Outgoing Language</th><th>Incoming Language</th><th>Percentage in Language</th></tr>
+<tr><td>Bulgarian</td><td>Russian</td><td>6%</td></tr>
+<tr><td>Estonian</td><td>Russian</td><td>11%</td></tr>
+<tr><td>Ukrainian</td><td>Russian</td><td>17%</td></tr>
+<tr><td>German</td><td>Dutch</td><td>6%</td></tr>
+<tr><td>Dutch</td><td>German</td><td>7%</td></tr>
+<tr><td>Farsi</td><td>Danish</td><td>53%</td></tr>
+<tr><td>Japanese</td><td>Portugese</td><td>15%</td></tr>
+<tr><td>Portugese</td><td>Japanese</td><td>9%</td></tr>
+<tr><td>Czech</td><td>Slovak</td><td>15%</td></tr>
+<tr><td>Albanian</td><td>Portugese</td><td>6%</td></tr>
+<tr><td>Vietnamese</td><td>Portugese</td><td>15%</td></tr>
+<tr><td>Vietnamese</td><td>French</td><td>9%</td></tr>
+<tr><td>Vietnamese</td><td>Russian</td><td>8%</td></tr>
+<tr><td>Vietnamese</td><td>Japanese</td><td>7%</td></tr>
+</table>
+
+By looking at this table, we can see immediately how speakers of the Vietnamese language are the "winners", they frequently publish links on Web pages in Vietnamese to Portugese, French, Russian and Japanese content. This could be a result of each of those cultures at times having a large impact on people speaking Vietnamese, or just a sign of widespread education of these languages in Vietnam. There are unsurprising bidirectional pairs of highly similar languages, such as Dutch/German and Czech/Slovak as well as the surprising bidirectional pair of Portugese/Japanese (see [9] for one possibility). Also, former Soviet satellite states seem to keep their affinity to Russian such as Bulgarian, Estonian, and Ukrainian. Finally, there are also surprising unidirectional pairs such as Farsi/Danish and Albanian/Portugese.
+
+## Conclusion
+We have set out to determine the degree of the language confusion. As we could see through our large-scale analysis on content languages on Web pages and the corresponding visualization, this confusion still exists apart from the ubiquitous English language. In the particulars, however, this analysis yielded some surprising results, for example the Vietnamese affinity to Portugese and other languages. We hope to have shed some light on this topic, and invite everyone to perform further analysis on our data, in particular the large "raw" dataset.
 
 
 # Acknowledgements
@@ -93,3 +118,4 @@ The author would like to thank the initiators of the Norvig Award for the opport
 6. Guava: Google Core Libraries for Java 1.6+, http://code.google.com/p/guava-libraries/
 7. Language code - name mappings, https://code.google.com/p/language-detection/wiki/LanguageList
 8. Circos, http://circos.ca
+9. Japanese words of Portugese origin, http://en.wikipedia.org/wiki/Japanese_words_of_Portuguese_origin
