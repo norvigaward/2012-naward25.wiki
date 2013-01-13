@@ -29,7 +29,7 @@ As mentioned, counting inter-language links by the number of domains they occur 
 Using the custom UDFs as well as Pig's built in capabilities, we have all the components to run our analysis of inter-language links between Web pages. The analysis progresses as follows:
 
 1. For all HTML pages and the corresponding URL in the Common Crawl dataset, the text language, the list of links and the domain name are extracted.
-2. For each domain, the most prevalent language is calculated by counting the number of urls per language from this domain. Then, we determine a main language for the domain and store a domain - language mapping. 
+2. For each domain, the most prevalent language is calculated by counting the number of urls per language from this domain. Then, we determine a main language for the domain and store a domain - language mapping. The reason for this coarser mapping is that this will create a higher chance of finding languages for links on pages. Some URLs from a particular domain might be in the index, by creating a domain index, we can assign far more language tags to outgoing links.  
 3. Local links are filtered out.
 4. The list of URLs are joined together with the domain - language mapping such that a table with the columns (url,urlDomain,urlLanguage,link,linkDomain,linkLanguage) is created. This raw result list (51GB) is available for further research on request.
 5. The raw result list is aggregated by both the number of domains that contain a specific inter-language link. The result is a table with the columns (language1,language2,domains). 
