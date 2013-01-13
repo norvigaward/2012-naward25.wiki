@@ -32,7 +32,7 @@ Using the custom UDFs as well as Pig's built in capabilities, we have all the co
 2. For each domain, the most prevalent language is calculated by counting the number of urls per language from this domain. Then, we determine a main language for the domain and store a domain - language mapping. 
 3. Local links are filtered out.
 4. The list of URLs are joined together with the domain - language mapping such that a table with the columns (url,urlDomain,urlLanguage,link,linkDomain,linkLanguage) is created. This raw result list (51GB) is available for further research on request.
-5. The raw result list is aggregated by both the number of URLs and by the number of domains that contain a specific inter-language link. The result is a table with the columns (language1,language2,count). 
+5. The raw result list is aggregated by both the number of domains that contain a specific inter-language link. The result is a table with the columns (language1,language2,domains). 
 
 The full Pig script used is available in the project github repository at https://github.com/norvigaward/naward25 together with the source code of the described UDFs.
 
@@ -40,6 +40,41 @@ The full Pig script used is available in the project github repository at https:
 The results from our analysis can be seen as a directed and weighted graph. To visualize the relationship between languages, we have chosen a so-called chord diagram, where the languages are aligned in a circle, and the relationships as well as their weight are represented using lines of different widths between them. Two of these circular visualizations are produced, once for outgoing and once for incoming links. The graphic visualization of our results using this method can be seen in the following section.
 
 # Results
+The results generated using Pig were refined using the GNU R environment. As described, the Pig script will generate a table of languages and the number of domains that contain inter-language links between the two languages. For example:
+
+<table>
+<tr><th>Outgoing Language</th><th>Incoming Language</th><th>Number of Domains</th></tr>
+<tr><td>Afrikaans</td><td>English</td><td>179778</td></tr>
+<tr><td>Afrikaans</td><td>German</td><td>12851</td></tr>
+<tr><td colspan="3">...</td></tr>
+</table>
+
+However, these counts depend on the number of domains containing a particular language in the crawl data. In order to be able to compare the languages, we have to normalize the data. To this end, we have calculated the total number of domains that contain text in each of the languages, and then calculated the percentage for each target language. This results in the following table:
+
+<table>
+<tr><th>Outgoing Language</th><th>Incoming Language</th><th>Percentage in Language</th></tr>
+<tr><td>Afrikaans</td><td>English</td><td>67%</td></tr>
+<tr><td>Afrikaans</td><td>German</td><td>4%</td></tr>
+<tr><td colspan="3">...</td></tr>
+</table>
+
+Now, as english is by far the most widely used language on the Web, with over 50% of content written in this language [1], our analysis has shown that all of the languages link to english, with only very little return links. Furthermore, as we are only interested in inter-language links, we remove all entries from this table where the two languages are equal. Then, we filter the table to only include entries where the relative percentage is greater than 1 to reduce noise. Finally, we reshape the data into a two-dimensional matrix, where row and columns are languages and the fields are the relative percentages of inter-language links between domains. The result is the following matrix
+
+<table>
+<tr><th>Language</th><th>Czech</th><th>Danish</th><th>German</th><th>...</th><th>Vietnamese</th></tr>
+<tr><th>Afrikaans</th><td>-</td><td>-</td><td>4%</td><td>...</td><td>-</td></tr>
+<tr><th>Arabic</th><td>-</td><td>3%</td><td>-</td><td>...</td><td>-</td></tr>
+<tr><th>Bulgarian</th><td>-</td><td>-</td><td>-</td><td>...</td><td>2%</td></tr>
+<tr><td colspan="6">...</td></tr>
+<tr><th>Simplified Chinese</th><td>-</td><td>3%</td><td>-</td><td>...</td><td>-</td></tr>
+</table>
+
+This table is to be read as follows: From all domains that are published in one of the languages in the _row headers_, the percentage in the value fields gives the percentage of domains in that language that link to a page that is published in the language given in the corresponding _column header_. For example, from all domains that publish content in Afrikaans, 4% contain links to pages written in German. 
+
+Bot raw and refined results files as well as the R script are available in the project GitHub repository at https://github.com/norvigaward/naward25 in the results subfolder. The language code - name mappings for the language codes used in the raw files can be found online [7].
+
+
+
 
 # Discussion
 
@@ -48,15 +83,14 @@ The results from our analysis can be seen as a directed and weighted graph. To v
 The author would like to thank the initiators of the Norvig Award for the opportunity to run this analysis on the Common Crawl dataset free of charge. Furthermore, we thank Jeroen Schot from SARA for his support in getting our Pig job to finish on their Hadoop cluster, and Emmanuelle Beauxis-Aussalet from CWI for her hints towards the circular visualization of the inter-language links.
 
 # References
-1. Usage of content languages for websites http://w3techs.com/technologies/overview/content_language/all
+1. Usage of content languages for websites, http://w3techs.com/technologies/overview/content_language/all
 2. Bilingual: Life and Reality (Harvard University Press, 2010)
 3. Alexa Top 500 Global Sites http://www.alexa.com/topsites
-4. Apache Pig http://pig.apache.org/
+4. Apache Pig, http://pig.apache.org/
 5. Language Detection Library for Java, http://code.google.com/p/language-detection/
 6. Guava: Google Core Libraries for Java 1.6+, http://code.google.com/p/guava-libraries/
+7. Language code - name mappings, https://code.google.com/p/language-detection/wiki/LanguageList
 
 moar
-3. https://code.google.com/p/language-detection/wiki/LanguageList
 4. Common Crawl 2012 Dataset TLD distribution http://commoncrawl.org/2012-crawl-data-now-available/#comment-591377795
-5. Top Ten Languages Used in the Web http://www.internetworldstats.com/stats7.htm
 6. http://mkweb.bcgsc.ca/tableviewer/
