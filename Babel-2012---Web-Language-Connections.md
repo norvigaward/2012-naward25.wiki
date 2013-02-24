@@ -1,6 +1,6 @@
 # This will somehow get eaten by the renderer
 
-by [Hannes Mühleisen](http://hannes.muehleisen.org), [Database Architectures](http://www.cwi.nl/research-groups/Database-Architectures), CWI <<hannes@cwi.nl>>
+by [Hannes Mühleisen](http://hannes.muehleisen.org), Database Architectures, CWI <<hannes@cwi.nl>>
 
 # Idea
 According to Genesis, people once spoke a single language, so everyone could understand each other. If ever the case, this has since changed profoundly. Today, our civilization makes use of a large number of languages, both in spoken as well as in written form. This diversity is of course also reflected on the Web, where a multitude of languages is used to express information on Web pages. The top ten languages used on Web pages today are English, German, Russian, Japanese and Spanish, with a huge bias towards English, which is used on over 50% of websites [1]. 
@@ -29,7 +29,7 @@ As mentioned, counting inter-language links by the number of domains they occur 
 Using the custom UDFs as well as Pig's built in capabilities, we have all the components to run our analysis of inter-language links between Web pages. The analysis progresses as follows:
 
 1. For all HTML pages and the corresponding URL in the Common Crawl dataset, the text language, the list of links and the domain name are extracted.
-2. For each domain, the most prevalent language is calculated by counting the number of urls per language from this domain. Then, we determine a main language for the domain and store a domain - language mapping. The reason for this coarser mapping is that this will create a higher chance of finding languages for links on pages. Some URLs from a particular domain might be in the index, by creating a domain index, we can assign far more language tags to outgoing links.  
+2. For each domain, the most prevalent language is calculated by counting the number of urls per language from this domain. Then, we determine a main language for the domain and store a domain - language mapping. 
 3. Local links are filtered out.
 4. The list of URLs are joined together with the domain - language mapping such that a table with the columns (url,urlDomain,urlLanguage,link,linkDomain,linkLanguage) is created. This raw result list (51GB) is available for further research on request.
 5. The raw result list is aggregated by both the number of domains that contain a specific inter-language link. The result is a table with the columns (language1,language2,domains). 
@@ -100,14 +100,14 @@ While, our goal was to see which languages the speakers of a particular language
 <tr><td>Vietnamese</td><td>Japanese</td><td>7%</td></tr>
 </table>
 
-By looking at this table, we can see immediately how speakers of the Vietnamese language are the "winners", they frequently publish links on Web pages in Vietnamese to Portugese, French, Russian and Japanese content. This could be a result of each of those cultures at times having a large impact on people speaking Vietnamese, or just a sign of widespread education of these languages in Vietnam. There are unsurprising bidirectional pairs of highly similar languages, such as Dutch/German and Czech/Slovak as well as the surprising bidirectional pair of Portugese/Japanese (see [9] for one possibility). Also, former Soviet satellite states seem to keep their affinity to Russian such as Bulgarian, Estonian, and Ukrainian. There are also surprising unidirectional pairs such as Farsi/Danish and Albanian/Portugese. Finally, the lack of representation of certain languages is also surprising. From the top ten Web languages [1], Spanish and Italian are not represented at all, meaning that pages in those languages only link to same-language and English pages.
+By looking at this table, we can see immediately how speakers of the Vietnamese language are the "winners", they frequently publish links on Web pages in Vietnamese to Portugese, French, Russian and Japanese content. This could be a result of each of those cultures at times having a large impact on people speaking Vietnamese, or just a sign of widespread education of these languages in Vietnam. There are unsurprising bidirectional pairs of highly similar languages, such as Dutch/German and Czech/Slovak as well as the surprising bidirectional pair of Portugese/Japanese (see [9] for one possibility). Also, former Soviet satellite states seem to keep their affinity to Russian such as Bulgarian, Estonian, and Ukrainian. Finally, there are also surprising unidirectional pairs such as Farsi/Danish and Albanian/Portugese.
 
 ## Conclusion
 We have set out to determine the degree of the language confusion. As we could see through our large-scale analysis on content languages on Web pages and the corresponding visualization, this confusion still exists apart from the ubiquitous English language. In the particulars, however, this analysis yielded some surprising results, for example the Vietnamese affinity to Portugese and other languages. We hope to have shed some light on this topic, and invite everyone to perform further analysis on our data, in particular the large "raw" dataset.
 
 
 # Acknowledgements
-The author would like to thank the initiators of the Norvig Award for the opportunity to run this analysis on the Common Crawl dataset free of charge. Furthermore, we thank Jeroen Schot from SARA for his support in getting our Pig job to finish on their Hadoop cluster, and Emmanuelle Beauxis-Aussalet from CWI for her hints towards the circular visualization of the inter-language links.
+The author would like to thank the initiators of the Norvig Award for the opportunity to run this analysis on the Common Crawl dataset free of charge. Furthermore, we thank Jeroen Schot from SARA for his support in getting our Pig job to finish on their Hadoop cluster, and Emmanuelle Beauxis-Aussalet from CWI for her hints towards the circular visualization of the inter-language links. Finally, we thank Christian Czekay for his contribution to the assumptions that sparked this analysis.
 
 # References
 1. Usage of content languages for websites, http://w3techs.com/technologies/overview/content_language/all
