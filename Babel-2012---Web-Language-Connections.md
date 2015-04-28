@@ -1,4 +1,3 @@
-# This will somehow get eaten by the renderer
 
 by [Hannes Mühleisen](http://hannes.muehleisen.org), Database Architectures, CWI <<hannes@cwi.nl>>
 
